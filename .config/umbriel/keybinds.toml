@@ -1,0 +1,161 @@
+# Umbriel keybinds — the default bind set from /usr/share/umbriel/config.toml
+# overlaid with the niri binds from .config/niri/cfg/keybinds.kdl.
+# Where a key existed in both, the niri action wins; each such conflict is
+# documented in research/umbriel/keybind-overlaps.json (dotfiles repo) for
+# review. Niri-only binds are grouped under "Niri additions" at the end.
+# Syntax: https://docs.noctalia.dev/umbriel/keybinds/
+# Actions: https://docs.noctalia.dev/umbriel/actions/
+
+[keybinds]
+
+# Applications and session
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
+
+# Media, volume and brightness keys from any input device, routed through the
+# Noctalia shell so its OSDs show. Safe while the session is locked.
+# https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Focus and movement
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+
+# Window state and layout
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.10"
+"Mod+Equal" = "window-modify-primary-extent +0.10"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Workspaces
+# Binds use positional `--index` slots on the current output (for dynamic
+# workspaces); for global named workspaces drop `--index`.
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "column-move-to-workspace --index 1"
+"Mod+Shift+2" = "column-move-to-workspace --index 2"
+"Mod+Shift+3" = "column-move-to-workspace --index 3"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+Shift+6" = "column-move-to-workspace --index 6"
+"Mod+Shift+7" = "column-move-to-workspace --index 7"
+"Mod+Shift+8" = "column-move-to-workspace --index 8"
+"Mod+Shift+9" = "column-move-to-workspace --index 9"
+
+# Scratchpad — disabled 2026-12-18 (not needed). Uncomment to restore.
+# "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+# "Mod+Space" = "scratchpad-toggle"
+# "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+# Mod+Tab is niri's focus-workspace-previous, not the default scratchpad cycler:
+"Mod+Tab" = "workspace-focus-last"
+
+# Niri additions — binds with no counterpart in the Umbriel default set
+# Applications and session
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+B" = { action = "spawn brave-origin-nightly", repeat = false }
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Shift+Q" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+E" = { action = "spawn ghostty -e yazi", repeat = false }
+"Ctrl+Alt+Delete" = "session-quit skip-confirmation"
+
+# Media
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+
+# Focus and movement
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+"Mod+Shift+H" = "output-focus-left"
+"Mod+Shift+L" = "output-focus-right"
+"Mod+Shift+K" = "output-focus-up"
+"Mod+Shift+J" = "output-focus-down"
+"Mod+Ctrl+Shift+Left" = "column-move-to-output-left"
+"Mod+Ctrl+Shift+Right" = "column-move-to-output-right"
+"Mod+Ctrl+Shift+Up" = "column-move-to-output-up"
+"Mod+Ctrl+Shift+Down" = "column-move-to-output-down"
+
+# Workspaces
+"Mod+Alt+J" = { action = "workspace-next", cooldown_ms = 50 }
+"Mod+Alt+K" = { action = "workspace-previous", cooldown_ms = 50 }
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+WheelRight" = "window-focus-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+
+# Layout
+"Mod+C" = "column-center"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.10"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.10"
+# Dropped from the niri set: Mod+Ctrl+C (center-visible-columns) — Umbriel has
+# no equivalent action.
+
+# Screenshots — Umbriel has no built-in screenshot actions; routed to Noctalia
+"Ctrl+Shift+1" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Shift+2" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+Shift+3" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# Power — niri's power-off-monitors; Umbriel has dpms-off but no dpms toggle
+"Mod+Shift+P" = "dpms-off"

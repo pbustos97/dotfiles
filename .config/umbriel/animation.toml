@@ -1,0 +1,40 @@
+# Umbriel animation settings. Replaces niri cfg/animation.kdl.
+# Mapping: window-open → windows_in, window-close → windows_out,
+# window-movement → windows_move, window-resize → windows_resize,
+# workspace-switch → workspaces, overview-open-close → overview.
+# Niri spring damping-ratio=1.0 stiffness=N → curve = "spring:1,N"
+# (epsilon has no Umbriel equivalent; spring curves set their own duration).
+# Unmapped from niri: horizontal-view-movement (no counterpart table),
+# config-notification-open-close (niri-internal UI; notifications belong to
+# Noctalia), screenshot-ui-open (Noctalia owns screenshots).
+
+[animation.windows_in]
+# Niri window-open: 200 ms, ease-out-quad.
+duration_ms = 200
+curve = "easeoutquad"
+
+[animation.windows_out]
+# Niri window-close: 200 ms, ease-out-cubic.
+duration_ms = 200
+curve = "easeoutcubic"
+
+[animation.windows_move]
+# Niri window-movement: spring damping-ratio 1.0, stiffness 800.
+curve = "spring:1,800"
+
+[animation.windows_resize]
+# Niri window-resize: spring damping-ratio 1.0, stiffness 1000.
+curve = "spring:1,1000"
+
+[animation.workspaces]
+# Niri workspace-switch: spring damping-ratio 1.0, stiffness 1000.
+curve = "spring:1,1000"
+
+[animation.overview]
+# Niri overview-open-close: spring damping-ratio 1.0, stiffness 900.
+curve = "spring:1,900"
+
+[animation.layers]
+# Noctalia animates its own surfaces; compositor layer animations on top of
+# them cause visual glitches. This is also the built-in default.
+enabled = false

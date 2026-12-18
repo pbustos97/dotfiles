@@ -4,3 +4,9 @@
 # Ignore yazi plugins folder
 .config/yazi/plugins
 .config/yazi/package.toml
+
+# LLM Worktrees
+.worktrees/
+
+# Local research notes (machine-specific, not for publishing)
+research/

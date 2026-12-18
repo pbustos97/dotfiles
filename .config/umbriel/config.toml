@@ -1,0 +1,19 @@
+# Umbriel configuration — include root
+# Converted from the Niri config; each topic lives in its own file so it is
+# easy to find and edit. Edit the topic files, not this one.
+# Validate after edits: `umbriel config validate`
+# Reference: https://docs.noctalia.dev/umbriel/
+
+[include]
+files = [
+    "general.toml",      # autostart, environment, hot corners
+    "outputs.toml",      # monitor modes, positions, scales, per-output workspaces
+    "workspaces.toml",  # global workspace behavior, stream-preview declaration
+    "layout.toml",      # scrolling layout, gaps, extent presets
+    "input.toml",       # keyboard, mouse, touchpad, focus, cursor
+    "appearance.toml",   # borders, corner radius, blur
+    "animation.toml",   # open/close/move/resize/workspace/overview animation
+    "keybinds.toml",    # default Umbriel binds overlaid with the Niri binds
+    "window-rules.toml",  # app placement, workspaces, VRR, capture blocking
+    "layer-rules.toml",   # Noctalia shell surface blur
+]

@@ -1,0 +1,36 @@
+# Umbriel input settings. Replaces niri cfg/input.kdl and the cursor block
+# from niri cfg/misc.kdl.
+# Not ported: niri's xkb layout "us" was commented out in cfg/input.kdl, so
+# [input.keyboard] layout stays unset (system default). Niri's
+# workspace-auto-back-and-forth lives in the workspaces config, not here.
+
+[input.keyboard]
+# Niri keyboard numlock.
+numlock_toggle = true
+
+[input.touchpad]
+# Niri touchpad tap + natural-scroll. Inert on this desktop unless a touchpad
+# is plugged in.
+tap = true
+natural_scroll = true
+
+[input.mouse]
+# Niri mouse accel-profile "flat" + accel-speed 0.0: no pointer acceleration.
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.focus]
+# Niri focus-follows-mouse: sloppy focus.
+follows_mouse = "sloppy"
+# Niri never raises a window just because the pointer hovered it; Umbriel
+# raises on hover by default. Hover focuses only — clicks and keybinds raise.
+hover_raises = false
+
+[input.cursor]
+# Cursor theme: breeze_cursors (installed with Fedora KDE). The old niri config
+# named capitaine-cursors, which is not packaged on Fedora — with the theme
+# missing the cursor fell back to tiny default images on the scaled DP-2.
+# To restore the old look: unpack a capitaine-cursors release into
+# ~/.local/share/icons/capitaine-cursors and set theme back.
+theme = "breeze_cursors"
+size = 24

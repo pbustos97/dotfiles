@@ -1,0 +1,35 @@
+# Umbriel outputs: monitor modes, positions, and per-output workspace lists.
+# Replaces niri's .config/niri/cfg/display.kdl and the workspace-to-output
+# assignments from .config/niri/cfg/rules.kdl.
+#
+# Connected monitors as of 2026-12-16 (kscreen-doctor), names per `umbriel outputs`:
+#   DP-3 = LG UltraGear+ 2560x1440@240 - left/primary
+#   DP-2 = Acer XB273K 3840x2160@160 - right, HDR-capable (per `umbriel outputs`)
+# DP-1 and HDMI-A-1 (capture card) are disconnected and get no [output] block.
+
+# Acer XB273K 4K - sits right of DP-3. (Make/model from `umbriel outputs`.)
+[output.DP-2]
+mode = "3840x2160@160"
+position = [2560, 0] # logical coords; DP-3 fills x=0-2560
+scale = 1.5
+vrr = "always" # VRR on everywhere (niri on-demand mapped to "fullscreen"; promoted per 2026-12-18 request). Drop to "fullscreen" if the desktop flickers.
+hdr = "on" # keep the output in HDR, like KDE; "auto" would only switch for fullscreen HDR content
+sdr_white = 417 # SDR-content brightness while in HDR; mirrors KDE's 417-nit SDR setting
+# Deliberately swapped from niri, which had these on DP-3.
+workspaces = ["chat", "launchers", "streaming","authentication"]
+
+# LG UltraGear+ 1440p - left/primary.
+[output.DP-3]
+mode = "2560x1440@240"
+position = [0, 0]
+scale = 1.0
+vrr = "fullscreen" # VRR engages for fullscreen content on this output (games open fullscreen
+# via the games window rule, which also sets vrr="always" while a game window is focused).
+# NVIDIA 620.85.02 grants adaptive sync to ONE head at a time: with "always" on both DP-2 and
+# DP-3 the log shows them flap (enable/disable cycles) as each retry steals the single slot.
+# "fullscreen" keeps DP-2's desktop VRR stable and requests DP-3's only while a game runs.
+hdr = "on" # keep the output in HDR, like KDE
+sdr_white = 200 # mirrors KDE's 200-nit SDR setting
+direct_scanout = true # default-on for every output; explicit per Daniel's preference for the 1440p panel
+# Deliberately swapped from niri, which had these on DP-2.
+workspaces = ["browsers", "work", "games"]

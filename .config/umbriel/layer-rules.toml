@@ -1,0 +1,21 @@
+# Umbriel layer rules — the two rules from the Umbriel defaults
+# (/usr/share/umbriel/config.toml, "Layer rules").
+#
+# The Niri layer-rule for namespace ^noctalia-wallpaper* with
+# place-within-backdrop is dropped: Umbriel has no equivalent key
+# (Noctalia draws its own wallpaper), so there is nothing to port.
+# Reference: https://docs.noctalia.dev/umbriel/layer-rules/
+
+# The bar and desktop widgets sit on the wallpaper and blur over the cached
+# wallpaper blur.
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Panels, the dock, notifications and OSDs open over windows, so they blur
+# the live content behind them.
+[[layer_rule]]
+match.namespace = '^noctalia-(notification|dock|panel|attached-panel|osd)$'
+blur_optimized = false

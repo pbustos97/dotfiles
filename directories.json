@@ -21,6 +21,11 @@
       "dotfiles": ".config/niri"
     },
     {
+      "name": "umbriel",
+      "source": ".config/umbriel",
+      "dotfiles": ".config/umbriel"
+    },
+    {
       "name": "ghostty",
       "source": ".config/ghostty",
       "dotfiles": ".config/ghostty"

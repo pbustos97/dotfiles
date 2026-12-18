@@ -1,0 +1,13 @@
+# Umbriel global workspace behavior and standalone named workspaces.
+# Replaces the workspace blocks of niri's .config/niri/cfg/rules.kdl and the
+# workspace-auto-back-and-forth setting from .config/niri/cfg/input.kdl.
+# Per-output workspace lists live in outputs.toml.
+
+[workspaces]
+back_and_forth = true # niri: workspace-auto-back-and-forth
+
+# OBS projector workspace, homed to the capture card. HDMI-A-1 is currently
+# disconnected; declaring it keeps the workspace ready for when it returns.
+[[workspace]]
+name = "stream-preview"
+home_output = "HDMI-A-1"

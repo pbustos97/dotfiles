@@ -1,0 +1,42 @@
+# Umbriel general/session settings.
+# Replaces niri cfg/autostart.kdl and parts of cfg/misc.kdl (hotkey-overlay,
+# debug honor-xdg-activation-with-invalid-serial, environment block).
+# Not ported from niri: screenshot-path (Noctalia owns screenshots) and
+# XDG_CURRENT_DESKTOP / XDG_SESSION_TYPE (Umbriel owns the session variables).
+
+[general]
+# Replaces niri `spawn-sh-at-startup "qs -c noctalia-shell"` (dead Noctalia v4
+# quickshell invocation) and the gnome-keyring-daemon spawn.
+# Dropped: niri's dbus-update-activation-environment line — start-umbriel
+# imports the login environment into the systemd user session itself.
+autostart = ["noctalia", "/usr/bin/gnome-keyring-daemon --daemonize --login"]
+
+# Replaces niri hotkey-overlay skip-at-startup: no keybind cheatsheet on startup.
+show_cheatsheet = false
+
+# Replaces niri debug honor-xdg-activation-with-invalid-serial: allow
+# notification actions and window activation from Noctalia to focus windows.
+focus_on_activate = true
+
+# Sharp X11 apps and games on the 1.5-scaled DP-2; they see physical resolutions.
+# Left commented out to match niri's conservative default.
+# xwayland_native_resolution = true
+
+# nvidia_sync_workaround stays at its built-in default (true) for the
+# RTX 5090 proprietary driver; not set here.
+
+[environment]
+# Ported verbatim from niri's environment block (cfg/misc.kdl).
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_QPA_PLATFORMTHEME = "gtk3"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+# Skipped from niri: XDG_CURRENT_DESKTOP "niri" and XDG_SESSION_TYPE "wayland"
+# are owned by Umbriel.
+
+# New Umbriel default (niri had no hot corner): resting the pointer in the
+# top-left corner opens the overview. Set enabled = false to turn it off.
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

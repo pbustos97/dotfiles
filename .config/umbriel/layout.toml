@@ -1,0 +1,21 @@
+# Umbriel layout settings. Replaces niri cfg/layout.kdl.
+# Dropped from niri: background-color "transparent" (backdrop for the old
+# wallpaper layer-rule; no Umbriel equivalent — Noctalia draws its own
+# wallpaper surface) and the empty struts {} block (defaults).
+
+[layout]
+# Niri is a scrolling compositor; stated explicitly (also the Umbriel default).
+mode = "scrolling"
+# Niri `gaps 10`.
+gap = 10
+# Niri preset-column-widths: a third, half, two-thirds (matches the shipped
+# Umbriel default presets).
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.scrolling]
+# Niri center-focused-column "never": don't auto-center the focused column.
+center_focused = "never"
+# default_extent_fraction stays unset to match niri: new windows pick their own
+# starting width (the shipped Umbriel example pins it to 0.5).
+
+# [layout.tabs] left at defaults — niri has no tab groups, so nothing to port.

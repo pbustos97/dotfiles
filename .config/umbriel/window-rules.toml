@@ -1,0 +1,153 @@
+# Umbriel window rules — Umbriel defaults with the Niri rules ported on top.
+#
+# Rules combine in order; when two rules set the same key, the later rule wins.
+# Default-derived rules come first, Niri-derived rules (from
+# .config/niri/cfg/rules.kdl) after, so the Niri behavior overrides defaults.
+# Reference: https://docs.noctalia.dev/umbriel/window-rules/
+
+# =============================================================================
+# Default rules (from /usr/share/umbriel/config.toml, "Window rules")
+# =============================================================================
+
+# Blur windows over the cached wallpaper blur.
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Auth vaults — app-ids verified live via `umbriel windows` (2026-12-18).
+# Matching on app_id is stable; titles vary ("Passwords.kdbx [Locked] - KeePassXC", "Ente Auth").
+[[window_rule]]
+match.app_id = ['^io\.ente\.auth$', '^org\.keepassxc\.KeePassXC$']
+default_workspace = "authentication"
+default_maximize = false
+vrr = "disabled"
+
+# Hermes desktop agent — app-id verified live via `umbriel windows` (title is just "Hermes").
+[[window_rule]]
+match.app_id = '^com\.nousresearch\.hermes$'
+default_workspace = "work"
+default_maximize = false
+vrr = "disabled"
+
+# =============================================================================
+# Niri rules (from .config/niri/cfg/rules.kdl)
+# =============================================================================
+
+# niri: geometry-corner-radius 10, clip-to-geometry true.
+# No match selector, so it applies to every window. Umbriel has no
+# clip-to-geometry key; it clips windows to the rounded geometry by design.
+[[window_rule]]
+corner_radius = 10
+
+# niri: app-id firefox / brave-browser -> workspace "browsers", maximized.
+[[window_rule]]
+match.app_id = ["^firefox$", "^brave-browser$"]
+default_workspace = "browsers"
+default_maximize = true
+
+# niri: app-id dev.zed.Zed -> workspace "work".
+[[window_rule]]
+match.app_id = "^dev.zed.Zed$"
+default_workspace = "work"
+
+# niri: steam / heroic / lutris -> workspace "launchers", maximized, VRR off.
+[[window_rule]]
+match.app_id = ["^steam$", "^heroic$", "^net[.]lutris[.]Lutris$"]
+default_workspace = "launchers"
+default_maximize = true
+vrr = "disabled"
+
+# niri: the same launchers rule also matched steam_app_default with title
+# "EA" or "Ubisoft Connect"; split out because Umbriel's match table ANDs all
+# its selectors while niri ORs separate match lines.
+[[window_rule]]
+match.app_id = "^steam_app_default$"
+match.title = "^(EA|Ubisoft Connect)$"
+default_workspace = "launchers"
+default_maximize = true
+vrr = "disabled"
+
+# niri: steam notification toasts — floating at bottom-right 10x10 on
+# "launchers", unfocused, VRR off. Refines the default notificationtoasts
+# rule above, so it must come later (later rule wins).
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = '^notificationtoasts_\d+_desktop$'
+default_floating = true
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_workspace = "launchers"
+default_focused = false
+vrr = "disabled"
+
+# niri: discord / vesktop / Spotify -> tiled on workspace "chat", VRR off.
+[[window_rule]]
+match.app_id = ["^discord$", "^vesktop$", "^[Ss]potify$"]
+default_floating = false
+default_workspace = "chat"
+vrr = "disabled"
+
+# niri: block-out-from "screencast" for browsers and chat apps — visible
+# locally, absent from screenshots and recordings.
+[[window_rule]]
+match.app_id = ["^brave-browser$", "^discord$", "^vesktop$", "^[Ss]potify$", "^firefox$"]
+block_capture = true
+
+# niri: games (cs2, any steam_app_*, Windows .exe apps) minus the EA and
+# Ubisoft Connect launchers -> workspace "games", floating, fullscreen,
+# focused, VRR on. Umbriel has no exclude key; the ECMAScript negative
+# lookahead in match.title emulates niri's exclude title="EA" /
+# exclude title="Ubisoft Connect" (Umbriel uses ECMAScript regex, which
+# supports lookahead).
+# Proton/Xwayland games report their WM_CLASS as app_id, which is often
+# neither steam_app_* nor *.exe — verify with `umbriel windows` and append
+# new ids here (s&box reports "sbox", verified 2026-12-18).
+[[window_rule]]
+match.app_id = ["^cs2$", "steam_app_", '\.exe', '^sbox$']
+match.title = '^(?!EA$|Ubisoft Connect$).*'
+default_workspace = "games"
+default_floating = true
+default_fullscreen = true
+default_focused = true
+vrr = "always"
+
+# niri: OBS -> workspace "streaming", maximized, focused.
+[[window_rule]]
+match.app_id = "^com.obsproject.Studio$"
+default_workspace = "streaming"
+default_maximize = true
+default_focused = true
+
+# niri: OBS Projector windows -> workspace "stream-preview", fullscreen,
+# focused. The workspace itself is declared in workspaces.toml.
+[[window_rule]]
+match.app_id = "^com.obsproject.Studio$"
+match.title = "Projector"
+default_workspace = "stream-preview"
+default_fullscreen = true
+default_focused = true
