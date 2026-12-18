@@ -1,7 +1,9 @@
+com.actualbudget.actual
 com.dec05eba.gpu_screen_recorder
 com.dropbox.Client
 com.obsproject.Studio
 com.spotify.Client
 com.spotify.Client
-org.keepassxc.KeePassXC
+io.ente.auth
 no.mifi.losslesscut
+org.keepassxc.KeePassXC

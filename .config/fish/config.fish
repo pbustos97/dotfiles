@@ -41,3 +41,6 @@ if test -f $HOME/.local/share/opencode/auth.json; and command -v jq >/dev/null 2
 end
 
 fnm env --use-on-cd --shell fish | source
+
+# Hermes Agent command
+fish_add_path "$HOME/.local/bin"

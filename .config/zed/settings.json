@@ -1,4 +1,7 @@
 {
+  "edit_predictions": {
+    "provider": "zed"
+  },
   "project_panel": {
     "dock": "left"
   },
@@ -19,6 +22,9 @@
     }
   ],
   "language_models": {
+    "ollama": {
+      "api_url": "http://localhost:11435"
+    },
     "openai_compatible": {}
   },
   "agent_servers": {
@@ -34,6 +40,15 @@
       "provider": "ollama"
   },
   "agent": {
+    "threads_sidebar": {
+      "position": "left"
+    },
+    "default_profile": "write",
+    "default_model": {
+      "provider": "ollama",
+      "model": "hf.co/mlasli/Qwen3.8-27B-Heretic-Uncensored-Q4_K_M-GGUF:Q4_K_M",
+      "enable_thinking": true
+    },
     "dock": "right",
     "message_editor_min_lines": 4,
     "profiles": {},
