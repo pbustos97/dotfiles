@@ -67,7 +67,7 @@ corner_radius = 10
 
 # niri: app-id firefox / brave-browser -> workspace "browsers", maximized.
 [[window_rule]]
-match.app_id = ["^firefox$", "^brave-browser$"]
+match.app_id = ["^firefox$", "^brave-browser$", "^brave-origin-nightly$"]
 default_workspace = "browsers"
 default_maximize = true
 

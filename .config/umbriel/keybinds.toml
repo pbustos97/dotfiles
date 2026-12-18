@@ -101,7 +101,7 @@
 # Niri additions — binds with no counterpart in the Umbriel default set
 # Applications and session
 "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
-"Mod+B" = { action = "spawn brave-origin-nightly", repeat = false }
+"Mod+B" = { action = "spawn brave-origin-nightly --password-store=kwallet5", repeat = false }
 "Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Shift+Q" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+E" = { action = "spawn ghostty -e yazi", repeat = false }
