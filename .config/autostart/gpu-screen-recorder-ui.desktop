@@ -1,5 +1,6 @@
 [Desktop Entry]
 Type=Application
+OnlyShowIn=KDE;
 Name=GPU Screen Recorder
 GenericName=Screen recorder
 Comment=A ShadowPlay-like screen recorder for Linux

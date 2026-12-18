@@ -1,0 +1,34 @@
+# Umbriel session autostart commands — the single canonical list.
+# Owns the [general] autostart key (general.toml no longer sets it).
+#
+# Sources, merged 2026-12-18:
+#   1. The niri config's autostart (noctalia, gnome-keyring) — previously
+#      in general.toml.
+#   2. The XDG autostart entries KDE used to run from
+#      ~/.config/autostart/*.desktop — with translations, since Umbriel
+#      hands each entry to /bin/sh:
+#        %h (XDG field code)      -> /home/daniel
+#        X-GNOME-Autostart-Delay  -> leading "sleep N && "
+#        shell chains (&&)        -> kept as-is; they work here, unlike the
+#                                    systemd XDG-autostart generator, which
+#                                    execs the command line literally
+#                                    (app-gpu-screen-recorder-ui@autostart
+#                                    .service fails under it for this reason).
+#
+# NOTE (double-start): Umbriel's managed session raises graphical-session.target,
+# which makes systemd's XDG-autostart generator run the .desktop files too.
+# Overlap is harmless: Nextcloud is single-instance, and the audio script is
+# idempotent. To make the generator skip them under Umbriel instead, add
+# `NotShowIn=umbriel;` to the .desktop files (KDE sessions keep them).
+#
+# Changes to this list require a compositor restart to take effect.
+
+[general]
+autostart = [
+    "noctalia",
+    "/usr/bin/gnome-keyring-daemon --daemonize --login",
+    "sleep 10 && /usr/bin/nextcloud --background",
+    "/home/daniel/.virtual_audio_routing.sh",
+    "/home/daniel/.local/bin/flatpak_update.sh",
+    "sleep 60 && flatpak run com.dec05eba.gpu_screen_recorder gsr-ui",
+]

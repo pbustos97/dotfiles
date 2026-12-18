@@ -9,7 +9,6 @@
 # quickshell invocation) and the gnome-keyring-daemon spawn.
 # Dropped: niri's dbus-update-activation-environment line — start-umbriel
 # imports the login environment into the systemd user session itself.
-autostart = ["noctalia", "/usr/bin/gnome-keyring-daemon --daemonize --login"]
 
 # Replaces niri hotkey-overlay skip-at-startup: no keybind cheatsheet on startup.
 show_cheatsheet = false

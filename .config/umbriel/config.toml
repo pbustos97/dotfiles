@@ -6,7 +6,8 @@
 
 [include]
 files = [
-    "general.toml",      # autostart, environment, hot corners
+    "general.toml",      # session settings, environment, hot corners
+    "autostart.toml",   # session autostart commands: niri spawns + KDE XDG entries
     "outputs.toml",      # monitor modes, positions, scales, per-output workspaces
     "workspaces.toml",  # global workspace behavior, stream-preview declaration
     "layout.toml",      # scrolling layout, gaps, extent presets

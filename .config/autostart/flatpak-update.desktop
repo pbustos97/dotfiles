@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+OnlyShowIn=KDE;
+Version=1.0
+Name=Flatpak Auto Updater
+Comment=Update Flatpak packages on login
+Exec=%h/.local/bin/flatpak_update.sh
+Terminal=false
+X-GNOME-Autostart-enabled=true

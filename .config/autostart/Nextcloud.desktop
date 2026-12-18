@@ -6,6 +6,7 @@ Terminal=false
 Icon=com.nextcloud.desktopclient.nextcloud
 Categories=Network
 Type=Application
+OnlyShowIn=KDE;
 StartupNotify=false
 X-GNOME-Autostart-enabled=true
 X-GNOME-Autostart-Delay=10
