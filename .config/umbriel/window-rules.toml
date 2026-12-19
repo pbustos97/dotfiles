@@ -126,9 +126,10 @@ block_capture = true
 # supports lookahead).
 # Proton/Xwayland games report their WM_CLASS as app_id, which is often
 # neither steam_app_* nor *.exe — verify with `umbriel windows` and append
-# new ids here (s&box reports "sbox", verified 2026-12-18).
+# new ids here (s&box reports "sbox"; Sensory Overload reports "Sensory
+# Overload", both verified 2026-12-18).
 [[window_rule]]
-match.app_id = ["^cs2$", "steam_app_", '\.exe', '^sbox$']
+match.app_id = ["^cs2$", "steam_app_", '\.exe', '^sbox$', '^Sensory Overload$']
 match.title = '^(?!EA$|Ubisoft Connect$).*'
 default_workspace = "games"
 default_floating = true

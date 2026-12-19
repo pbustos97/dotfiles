@@ -21,6 +21,14 @@ focus_on_activate = true
 # Left commented out to match niri's conservative default.
 # xwayland_native_resolution = true
 
+# X11 primary monitor: Proton/Xwayland games enumerate resolutions and pick
+# their fullscreen target from the X11 primary, independent of where Umbriel
+# places the window. The default (empty) leaves that selection unmanaged, so
+# games were fullscreening on the Acer 4K (DP-2). Pin it to the LG UltraGear
+# (the 1440p/240Hz panel) by monitor identity so it follows the display between
+# ports. Applies on config reload.
+xwayland_primary_output = "LG Electronics LG ULTRAGEAR+ 311NTRL8Q710"
+
 # nvidia_sync_workaround stays at its built-in default (true) for the
 # RTX 5090 proprietary driver; not set here.
 

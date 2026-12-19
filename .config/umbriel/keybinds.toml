@@ -98,6 +98,15 @@
 # Mod+Tab is niri's focus-workspace-previous, not the default scratchpad cycler:
 "Mod+Tab" = "workspace-focus-last"
 
+# Cross-output window moves — like the workspace binds above, but forcing the
+# target monitor. Umbriel has no plain window-move-to-output action;
+# window-move-to-workspace accepts --output. The digit matches the connector:
+# 2 = DP-2 (Acer 4K), 3 = DP-3 (LG 1440p). Lands on that output's first
+# workspace (chat / browsers) and follows focus there. Direction-based moves
+# also exist on Mod+Shift+Ctrl+arrows (column-move-to-output-left/right).
+"Mod+Ctrl+2" = "window-move-to-workspace --index 1 --output DP-2"
+"Mod+Ctrl+3" = "window-move-to-workspace --index 1 --output DP-3"
+
 # Niri additions — binds with no counterpart in the Umbriel default set
 # Applications and session
 "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
@@ -109,6 +118,8 @@
 
 # Media
 "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+# Dedicated mic-mute key (F23 sends the standard key; tested on keyboardtester.com).
+"F23" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
 "XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
 
 # Focus and movement
