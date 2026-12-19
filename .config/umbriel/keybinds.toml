@@ -54,6 +54,8 @@
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Minus" = "window-modify-primary-extent -0.10"
 "Mod+Equal" = "window-modify-primary-extent +0.10"
+"Mod+BracketLeft" = "window-modify-primary-extent -0.10"
+"Mod+BracketRight" = "window-modify-primary-extent +0.10"
 "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
 "Mod+Comma" = "window-consume-left"
