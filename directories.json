@@ -74,6 +74,16 @@
         "name": "spotify flatpak",
         "source": ".var/app/com.spotify.Client/config/pipewire/client.conf.d",
         "dotfiles": ".var/app/com.spotify.Client/config/pipewire/client.conf.d"
+    },
+    {
+        "name": "noctalia-config",
+        "source": ".config/noctalia/config.toml",
+        "dotfiles": ".config/noctalia/config.toml"
+    },
+    {
+        "name": "noctalia-plugins",
+        "source": ".local/share/noctalia/plugins",
+        "dotfiles": ".local/share/noctalia/plugins"
     }
-  ]
+]
 }

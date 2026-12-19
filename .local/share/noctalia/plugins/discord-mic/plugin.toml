@@ -1,0 +1,25 @@
+id = "daniel/discord-mic"
+name = "Discord Mic"
+version = "1.0.0"
+plugin_api = 24
+author = "daniel"
+license = "MIT"
+description = "Selectable microphone indicator, toggle and feedback sound for the Noctalia bar."
+tags = ["audio", "microphone"]
+icon = "microphone"
+
+[[service]]
+id = "controller"
+entry = "controller.luau"
+
+[[widget]]
+id = "indicator"
+entry = "widget.luau"
+
+[[panel]]
+id = "picker"
+entry = "picker.luau"
+width = 420
+height = 380
+placement = "floating"
+position = "center"

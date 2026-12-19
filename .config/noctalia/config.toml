@@ -1,0 +1,8 @@
+# Noctalia user overrides.
+
+[bar.default]
+# Place the Discord mic indicator beside the wallpaper chooser / launcher.
+start = ["launcher", "wallpaper", "discord-mic", "workspaces"]
+
+[widget.discord-mic]
+type = "daniel/discord-mic:indicator"

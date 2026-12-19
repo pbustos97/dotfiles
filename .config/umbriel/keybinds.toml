@@ -120,9 +120,9 @@
 
 # Media
 "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
-# Dedicated Discord mic-mute key (F23 sends the standard key; tested on keyboardtester.com).
-# Toggles the DiscordVirtualMic source only, leaving the UR12 source live for OBS.
-"F23" = { action = "spawn /usr/bin/pactl set-source-mute DiscordVirtualMic toggle", allow_when_locked = true, repeat = false }
+# Dedicated mic-mute key (F23 sends the standard key; tested on keyboardtester.com).
+# Toggles the selected microphone via the Noctalia Discord Mic plugin and plays feedback.
+"F23" = { action = "spawn /usr/bin/noctalia msg plugin daniel/discord-mic:controller all toggle", allow_when_locked = true, repeat = false }
 "XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
 
 # Focus and movement
