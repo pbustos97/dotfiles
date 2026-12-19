@@ -20,6 +20,6 @@ entry = "widget.luau"
 id = "picker"
 entry = "picker.luau"
 width = 420
-height = 380
+height = 520
 placement = "floating"
 position = "center"

@@ -7,12 +7,15 @@ M.PACTL = "/usr/bin/pactl"
 M.PAPLAY = "/usr/bin/paplay"
 M.SINK = "alsa_output.usb-Yamaha_Corporation_Steinberg_UR12-00.analog-stereo"
 
-local SOUND_DIR = noctalia.expandPath("~/.local/share/sounds")
-local MUTE_SOUND = SOUND_DIR .. "/discord-mute-sound.mp3"
-local UNMUTE_SOUND = SOUND_DIR .. "/discord-unmute-sound.mp3"
-
 local function play(path)
-    noctalia.runAsync({ M.PAPLAY, "--device=" .. M.SINK, path })
+    if type(path) ~= "string" or path == "" then
+        return
+    end
+    local full = noctalia.expandPath(path)
+    if not noctalia.fileExists(full) then
+        return
+    end
+    noctalia.runAsync({ M.PAPLAY, "--device=" .. M.SINK, full })
 end
 
 function M.readMute(source, cb)
@@ -33,6 +36,12 @@ function M.readMute(source, cb)
 end
 
 function M.setMute(source, muted, cb)
+    if source == "" then
+        if cb then
+            cb(false)
+        end
+        return
+    end
     noctalia.runAsync({ M.PACTL, "set-source-mute", source, muted and "1" or "0" }, function(res)
         if cb then
             cb(res.exitCode == 0)
@@ -40,7 +49,7 @@ function M.setMute(source, muted, cb)
     end)
 end
 
-function M.toggle(source, onDone)
+function M.toggle(source, muteSound, unmuteSound, onDone)
     if source == "" then
         onDone(nil, false)
         return
@@ -56,7 +65,7 @@ function M.toggle(source, onDone)
                 onDone(nil, false)
                 return
             end
-            play(target and MUTE_SOUND or UNMUTE_SOUND)
+            play(target and muteSound or unmuteSound)
             onDone(target, true)
         end)
     end)
