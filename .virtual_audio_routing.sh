@@ -37,3 +37,28 @@ else
     # "nothing" - The sinks already exist, so we exit quietly to avoid duplicates
     echo "Spotify sink is already configured."
 fi
+
+# Discord virtual microphone - one remap source fed from the UR12 input.
+# Idempotent: unload any duplicate DiscordVirtualMic modules and only load one
+# when the source does not exist yet.
+discord_mic_modules=$(pactl list modules short | awk '$2 == "module-remap-source" && index($0, "source_name=DiscordVirtualMic") { print $1 }')
+if ! pactl list sources short | awk '$2 == "DiscordVirtualMic" { found=1 } END { exit !found }'; then
+    for id in $discord_mic_modules; do
+        pactl unload-module "$id"
+    done
+    pactl load-module module-remap-source \
+        master="alsa_input.usb-Yamaha_Corporation_Steinberg_UR12-00.analog-stereo" \
+        source_name=DiscordVirtualMic \
+        source_properties=device.description=DiscordVirtualMic
+else
+    # Keep exactly one module; unload any duplicates beyond the first.
+    keep=1
+    for id in $discord_mic_modules; do
+        if [ "$keep" -eq 1 ]; then
+            keep=0
+        else
+            pactl unload-module "$id"
+        fi
+    done
+    echo "Discord virtual mic is already configured."
+fi
