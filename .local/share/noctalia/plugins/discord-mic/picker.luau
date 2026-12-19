@@ -115,6 +115,27 @@ local function soundStateText(current)
     return "Selected: " .. sounds.label(current)
 end
 
+local function canPreview(path)
+    return type(path) == "string" and path ~= "" and noctalia.fileExists(noctalia.expandPath(path))
+end
+
+local function soundControl(options, selectedIndex, onChange, previewText, previewHandler, currentPath)
+    local select = ui.select({
+        options = options,
+        selectedIndex = selectedIndex,
+        enabled = not loading,
+        flexGrow = 1,
+        onChange = onChange,
+    })
+    if not canPreview(currentPath) then
+        return select
+    end
+    return ui.row({ gap = 8, align = "center" }, {
+        select,
+        ui.button({ glyph = "player-play", tooltip = previewText, onClick = previewHandler }),
+    })
+end
+
 local function render()
     if not isOpen then
         return
@@ -155,20 +176,16 @@ local function render()
     }))
     table.insert(children, ui.label({ text = statusLabel, color = "on_surface_variant" }))
     table.insert(children, ui.label({ text = "Mute sound", fontWeight = "medium", color = "on_surface_variant" }))
-    table.insert(children, ui.select({
-        options = muteOptions,
-        selectedIndex = muteIndex,
-        enabled = not loading,
-        onChange = "onSelectMuteSound",
-    }))
+    table.insert(children, soundControl(
+        muteOptions, muteIndex, "onSelectMuteSound",
+        "Preview mute sound", "onPreviewMuteSound", muteSound
+    ))
     table.insert(children, ui.label({ text = soundStateText(muteSound), color = "on_surface_variant" }))
     table.insert(children, ui.label({ text = "Unmute sound", fontWeight = "medium", color = "on_surface_variant" }))
-    table.insert(children, ui.select({
-        options = unmuteOptions,
-        selectedIndex = unmuteIndex,
-        enabled = not loading,
-        onChange = "onSelectUnmuteSound",
-    }))
+    table.insert(children, soundControl(
+        unmuteOptions, unmuteIndex, "onSelectUnmuteSound",
+        "Preview unmute sound", "onPreviewUnmuteSound", unmuteSound
+    ))
     table.insert(children, ui.label({ text = soundStateText(unmuteSound), color = "on_surface_variant" }))
     table.insert(children, ui.row({ gap = 8, align = "center" }, {
         ui.button({ text = "Refresh", glyph = "refresh", onClick = "onRefresh" }),
@@ -251,6 +268,18 @@ end
 
 function closePanel()
     panel.close()
+end
+
+function onPreviewMuteSound()
+    if canPreview(muteSound) then
+        audio.play(muteSound)
+    end
+end
+
+function onPreviewUnmuteSound()
+    if canPreview(unmuteSound) then
+        audio.play(unmuteSound)
+    end
 end
 
 noctalia.state.watch("status", function()

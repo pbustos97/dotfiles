@@ -9,14 +9,16 @@ M.SINK = "alsa_output.usb-Yamaha_Corporation_Steinberg_UR12-00.analog-stereo"
 
 local function play(path)
     if type(path) ~= "string" or path == "" then
-        return
+        return false
     end
     local full = noctalia.expandPath(path)
     if not noctalia.fileExists(full) then
-        return
+        return false
     end
-    noctalia.runAsync({ M.PAPLAY, "--device=" .. M.SINK, full })
+    return noctalia.runAsync({ M.PAPLAY, "--device=" .. M.SINK, full })
 end
+
+M.play = play
 
 function M.readMute(source, cb)
     if source == "" then
