@@ -43,7 +43,7 @@ default_pinned = true
 # Auth vaults — app-ids verified live via `umbriel windows` (2026-12-18).
 # Matching on app_id is stable; titles vary ("Passwords.kdbx [Locked] - KeePassXC", "Ente Auth").
 [[window_rule]]
-match.app_id = ['^io\.ente\.auth$', '^org\.keepassxc\.KeePassXC$']
+match.app_id = ['^io\.ente\.auth$', '^org\.keepassxc\.KeePassXC$', 'bramble-desktop']
 default_workspace = "authentication"
 default_maximize = false
 vrr = "disabled"

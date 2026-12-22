@@ -46,3 +46,8 @@
       - netbird
     state: present
   become: true
+
+- name: Install Bramble
+  ansible.builtin.shell:
+    cmd: ./install_scripts/install_bramble.sh
+  become: true
