@@ -11,3 +11,11 @@ back_and_forth = true # niri: workspace-auto-back-and-forth
 [[workspace]]
 name = "stream-preview"
 home_output = "HDMI-A-1"
+
+[[workspace]]
+name = "launchers"
+layout.mode = "stacking"
+
+[[workspace]]
+name = "browsers"
+layout.mode = "stacking"
