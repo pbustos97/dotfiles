@@ -19,3 +19,16 @@ layout.mode = "stacking"
 [[workspace]]
 name = "browsers"
 layout.mode = "stacking"
+
+[[workspace]]
+name = "chat"
+layout.mode = "dwindle"
+
+[[workspace]]
+name = "games"
+layout.mode = "master"
+
+[[workspace]]
+name = "email"
+home_output = "DP-2"
+layout.mode = "dwindle"

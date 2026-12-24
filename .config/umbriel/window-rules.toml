@@ -59,6 +59,10 @@ default_workspace = "work"
 default_maximize = false
 vrr = "disabled"
 
+[[window_rule]]
+match.app_id = ["org.mozilla.thunderbird", "ch.proton.bridge-gui"]
+default_workspace = "email"
+
 # =============================================================================
 # Niri rules (from .config/niri/cfg/rules.kdl)
 # =============================================================================

@@ -1,3 +1,4 @@
+ch.protonmail.protonmail-bridge
 com.actualbudget.actual
 com.dec05eba.gpu_screen_recorder
 com.dropbox.Client
@@ -7,3 +8,4 @@ com.spotify.Client
 io.ente.auth
 no.mifi.losslesscut
 org.keepassxc.KeePassXC
+org.mozilla.thunderbird
